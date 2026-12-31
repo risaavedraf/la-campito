@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+  <!-- Ilustración propia de La Campito: hamburguesa, papas fritas, completo y destellos -->
+  <!-- Destellos -->
+  <g stroke="#4A1C0E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 28C32 39 37 44 48 46C37 48 32 53 30 64C28 53 23 48 12 46C23 44 28 39 30 28Z" fill="#FFE08A"/>
+    <path d="M252 14C254 22 258 26 266 28C258 30 254 34 252 42C250 34 246 30 238 28C246 26 250 22 252 14Z" fill="#FFF3D6" stroke-width="3.5"/>
+    <path d="M281 97C282.5 103.5 285 106 291.5 107.5C285 109 282.5 111.5 281 118C279.5 111.5 277 109 270.5 107.5C277 106 279.5 103.5 281 97Z" fill="#FFE08A" stroke-width="3.5"/>
+  </g>
+
+  <!-- Confeti -->
+  <g fill="#FFE9C4">
+    <circle cx="238" cy="72" r="4"/>
+    <circle cx="60" cy="102" r="4"/>
+    <circle cx="150" cy="204" r="4.5"/>
+    <circle cx="16" cy="94" r="3.2"/>
+  </g>
+
+  <!-- Papas fritas -->
+  <g stroke="#4A1C0E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-7 45 185)">
+    <rect x="20" y="132" width="10" height="34" rx="4.5" fill="#FFD34F" transform="rotate(-15 25 152)"/>
+    <rect x="31" y="124" width="10" height="42" rx="4.5" fill="#FFDD6E" transform="rotate(-6 36 152)"/>
+    <rect x="42" y="119" width="10" height="47" rx="4.5" fill="#FFD34F" transform="rotate(2 47 152)"/>
+    <rect x="53" y="125" width="10" height="41" rx="4.5" fill="#FFDD6E" transform="rotate(10 58 152)"/>
+    <rect x="64" y="133" width="10" height="33" rx="4.5" fill="#FFD34F" transform="rotate(19 69 152)"/>
+    <path d="M18 150H74L68 200C67 205.5 63 208 58 208H34C29 208 25 205.5 24 200Z" fill="#D8352C"/>
+    <path d="M20 168H72L70.5 184H21.5Z" fill="#FFF3DA" stroke-width="3"/>
+    <circle cx="46" cy="176" r="4" fill="#D8352C" stroke="none"/>
+  </g>
+
+  <!-- Hamburguesa -->
+  <g transform="translate(30 0)" stroke="#4A1C0E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pan inferior -->
+    <path d="M58 144H186C190 144 194 148 194 153V158C194 168 186 176 176 176H68C58 176 50 168 50 158V153C50 148 54 144 58 144Z" fill="#EF9C3F"/>
+    <path d="M70 157C86 153 102 152 118 152" stroke="#F9C57E" stroke-width="3.5"/>
+    <!-- Carne -->
+    <rect x="50" y="124" width="144" height="24" rx="12" fill="#6B3A22"/>
+    <path d="M66 133H104" stroke="#93573A" stroke-width="3.5"/>
+    <!-- Queso -->
+    <path d="M54 112H190V120H178C176 133 166 133 164 120H104C102 137 90 137 88 120H66C64 127 56 127 54 120Z" fill="#FFD23F"/>
+    <!-- Tomate -->
+    <rect x="58" y="101" width="128" height="17" rx="8.5" fill="#E9472F"/>
+    <path d="M74 109.5H170" stroke="#FF8A6B" stroke-width="3.5"/>
+    <!-- Lechuga -->
+    <path d="M54 88H190V104C186 118 170 118 164 106C158 120 142 120 136 106C130 120 114 120 108 106C102 120 86 120 80 106C74 118 58 118 54 104Z" fill="#7CC24E"/>
+    <path d="M124 100C130 104 138 104 144 100" stroke="#5DA33A" stroke-width="3.5"/>
+    <!-- Pan superior -->
+    <path d="M61 84C61 48 88 24 122 24C156 24 183 48 183 84C183 93 176 98 166 98H78C68 98 61 93 61 84Z" fill="#F8B24C"/>
+    <path d="M82 52C92 41 105 36 120 35" stroke="#FCE1AE" stroke-width="5"/>
+    <g fill="#FFF3D6" stroke="none">
+      <ellipse cx="96" cy="62" rx="7" ry="3.6" transform="rotate(-28 96 62)"/>
+      <ellipse cx="124" cy="46" rx="7" ry="3.6" transform="rotate(6 124 46)"/>
+      <ellipse cx="152" cy="60" rx="7" ry="3.6" transform="rotate(30 152 60)"/>
+      <ellipse cx="112" cy="74" rx="6.5" ry="3.4" transform="rotate(-10 112 74)"/>
+      <ellipse cx="142" cy="78" rx="6.5" ry="3.4" transform="rotate(14 142 78)"/>
+      <ellipse cx="164" cy="76" rx="6" ry="3.2" transform="rotate(34 164 76)"/>
+    </g>
+  </g>
+
+  <!-- Completo -->
+  <g stroke="#4A1C0E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-17 236 172)">
+    <!-- Pan -->
+    <rect x="180" y="160" width="112" height="32" rx="16" fill="#F2A34A"/>
+    <path d="M198 180C214 184 232 184 250 182" stroke="#F9C57E" stroke-width="3.5"/>
+    <!-- Vienesa -->
+    <rect x="174" y="148" width="124" height="26" rx="13" fill="#C4452C"/>
+    <path d="M186 158C200 154 214 154 228 156" stroke="#E06A4C" stroke-width="3.5"/>
+    <!-- Palta -->
+    <path d="M188 148C194 140 200 154 208 146C216 138 222 154 230 146C238 138 244 154 252 146C260 138 266 154 274 146C280 140 284 146 286 148" stroke="#7CC24E" stroke-width="5.5"/>
+    <!-- Mayo -->
+    <path d="M190 160C196 152 202 168 210 160C218 152 224 168 232 160C240 152 246 168 254 160C262 152 268 168 276 160C280 156 284 160 286 162" stroke="#FFF3D6" stroke-width="5"/>
+    <!-- Tomate -->
+    <g fill="#F86A4A" stroke-width="3">
+      <rect x="216" y="138" width="11" height="11" rx="2.5"/>
+      <rect x="242" y="136" width="11" height="11" rx="2.5"/>
+      <rect x="262" y="139" width="11" height="11" rx="2.5"/>
+    </g>
+  </g>
+</svg>

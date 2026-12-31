@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" fill="none" stroke="#FFF1DC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Patrón repetible de garabatos de comida (la opacidad la controla el CSS) -->
+  <!-- Hamburguesa -->
+  <g>
+    <path d="M26 42C26 29 35 21 47 21C59 21 68 29 68 42Z"/>
+    <path d="M40 29l2.2 3.2M49.5 26.5l1 3.8M58 31l-2 3.2"/>
+    <path d="M23 42c2.5 5.5 6.5 5.5 9 0 2.5 5.5 6.5 5.5 9 0 2.5 5.5 6.5 5.5 9 0 2.5 5.5 6.5 5.5 9 0 2.5 5.5 6.5 5.5 9 0"/>
+    <rect x="25.5" y="51" width="43" height="9" rx="4.5"/>
+    <path d="M29 65h36c1.5 5-2 8-6.5 8h-23c-4.5 0-8-3-6.5-8Z"/>
+  </g>
+
+  <!-- Destello superior -->
+  <path d="M100 23c1.5 5.5 3.5 7.5 9 9-5.5 1.5-7.5 3.5-9 9-1.5-5.5-3.5-7.5-9-9 5.5-1.5 7.5-3.5 9-9Z"/>
+
+  <!-- Bebida con bombilla -->
+  <g>
+    <path d="M157 44l6-22 9 3"/>
+    <path d="M128 44h42"/>
+    <path d="M132 44l6 42c.6 4 3.2 6 7 6h8c3.8 0 6.4-2 7-6l6-42"/>
+    <path d="M138 70c7 3.5 15 3.5 22 0"/>
+    <circle cx="141" cy="32" r="3"/>
+    <circle cx="149" cy="24" r="2.2"/>
+  </g>
+
+  <!-- Papas fritas -->
+  <g>
+    <path d="M247 44l-5-24M255 43l-1-30M263 43l2-31M271 44l6-25"/>
+    <path d="M240 44h39l-6 44h-27Z"/>
+    <path d="M244 56h31"/>
+    <circle cx="259.5" cy="68" r="3.2"/>
+  </g>
+
+  <!-- Destello superior derecho -->
+  <path d="M304 22c1.3 4.8 3.1 6.6 7.9 7.9-4.8 1.3-6.6 3.1-7.9 7.9-1.3-4.8-3.1-6.6-7.9-7.9 4.8-1.3 6.6-3.1 7.9-7.9Z"/>
+
+  <!-- Línea de vapor -->
+  <path d="M26 118c4-7 10-7 13 0s9 7 13 0 9-7 13 0"/>
+
+  <!-- Destello inferior -->
+  <path d="M104 118c1.5 6 3.5 8 9.5 9.5-6 1.5-8 3.5-9.5 9.5-1.5-6-3.5-8-9.5-9.5 6-1.5 8-3.5 9.5-9.5Z"/>
+
+  <!-- Onda inferior -->
+  <path d="M196 132c4-6 9-6 12 0s8 6 12 0 8-6 12 0"/>
+
+  <!-- Aro y destello inferior derecho -->
+  <circle cx="260" cy="132" r="7"/>
+  <path d="M296 138c1.2 4.5 2.8 6.1 7.3 7.3-4.5 1.2-6.1 2.8-7.3 7.3-1.2-4.5-2.8-6.1-7.3-7.3 4.5-1.2 6.1-2.8 7.3-7.3Z"/>
+
+  <!-- Puntos -->
+  <g fill="#FFF1DC" stroke="none">
+    <circle cx="92" cy="108" r="2.4"/>
+    <circle cx="146" cy="112" r="2.4"/>
+    <circle cx="204" cy="106" r="2.6"/>
+    <circle cx="178" cy="144" r="2.4"/>
+    <circle cx="226" cy="146" r="2.4"/>
+    <circle cx="14" cy="148" r="2.2"/>
+  </g>
+</svg>

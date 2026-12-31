@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Tokens de diseño — La Campito (rediseño cálido rojo → naranja)
+   Fuente de verdad de color, tipografía, forma, sombras y movimiento.
+   Cambia solo este archivo para personalizar toda la carta.
+   ========================================================================== */
+
+:root {
+  /* ---------- Paleta base ---------- */
+  --color-bg: #fbf7eb;                 /* Fondo general crema */
+  --color-surface: #fffdf8;            /* Superficie cálida (notas, fondos claros) */
+  --color-surface-strong: #ffffff;     /* Blanco puro de tarjetas, buscador y píldoras */
+  --color-surface-hover: #fff6ea;      /* Hover suave de píldoras inactivas */
+  --color-surface-muted: #f4eadb;      /* Superficie arena de platillos agotados */
+  --color-text: #2b1b14;               /* Texto principal (café oscuro, contraste alto) */
+  --color-muted: #6b5647;              /* Descripciones y metadatos (contraste AA) */
+  --color-accent: #b42318;             /* Rojo de acento: precio, activo, CTA */
+  --color-accent-strong: #8f1c14;      /* Rojo profundo: hover, bordes de acento */
+  --color-accent-contrast: #ffffff;    /* Texto sobre rojo de acento */
+  --color-brand: #b92b2a;              /* Rojo marca (cabecera, theme-color) */
+  --color-warm: #e28a2b;               /* Naranja cálido decorativo */
+  --color-warm-soft: #f6c58a;          /* Naranja suave (destellos, detalles) */
+  --color-border: #eadbc8;             /* Borde arena */
+  --color-border-strong: #d9c3aa;      /* Borde arena marcado (hover, foco) */
+  --color-focus: #b42318;              /* Anillo de foco por teclado */
+  --color-selection: #f7d3a4;          /* Color de selección de texto */
+
+  /* ---------- Cabecera full-bleed ---------- */
+  --color-on-brand: #ffffff;           /* Nombre sobre rojo (contraste ≥ 4.5:1) */
+  --color-on-brand-soft: #fff3e3;      /* Eslogan sobre rojo (AA incluso en el extremo más claro) */
+  --color-on-brand-chip: #fff6ea;      /* Texto del chip de dirección */
+  /* Degradado base: todo el recorrido mantiene contraste AA con texto blanco */
+  --header-gradient: linear-gradient(
+    108deg,
+    #7c1610 0%,
+    #9c1d18 30%,
+    #b62a28 58%,
+    #c63a2a 100%
+  );
+  /* Glow naranja cálido solo detrás de la insignia/logo (móvil: esquina superior derecha).
+     Se apaga al 80 % de su radio para no bañar el título ni el eslogan. */
+  --header-glow: radial-gradient(
+    ellipse 86px 90px at calc(100% - var(--space-4) - var(--header-art-width-mobile) / 2) 36%,
+    rgba(248, 174, 78, 0.98) 0%,
+    rgba(236, 148, 50, 0.86) 42%,
+    rgba(226, 138, 43, 0) 80%
+  );
+  --header-chip-bg: rgba(43, 27, 20, 0.54);          /* Chip translúcido que protege el contraste */
+  --header-chip-border: rgba(255, 241, 220, 0.24);
+  /* Ancho de la columna del arte en la cabecera: hoy contiene la insignia circular
+     (assets/logo-la-campito.webp), que se muestra cuadrada a este ancho. */
+  --header-art-width-mobile: clamp(96px, 30vw, 150px);
+  --header-art-width-desktop: 250px;
+
+  /* ---------- Pie oscuro cálido ---------- */
+  --color-footer-bg: #2b1b14;
+  --color-footer-text: #f6ebdd;
+  --color-footer-muted: #d8c5b2;
+  --color-footer-border: rgba(255, 241, 220, 0.14);
+  --footer-gradient: linear-gradient(90deg, #8f1c14 0%, #b92b2a 48%, #e28a2b 100%);
+
+  /* ---------- Nota de categoría ---------- */
+  --note-gradient: linear-gradient(135deg, #fff6e3 0%, #ffe3c0 100%);
+  --note-border: #f0c796;
+  --note-text: #4a2a18;
+
+  /* ---------- Radios de esquina ---------- */
+  --radius-xs: 6px;                    /* Detalles finos */
+  --radius-sm: 10px;                   /* Controles pequeños */
+  --radius-md: 14px;                   /* Chips y avisos */
+  --radius-lg: 18px;                   /* Buscador y notas */
+  --radius-xl: 20px;                   /* Tarjetas */
+  --radius-pill: 999px;                /* Píldoras y botones */
+
+  /* ---------- Sombras cálidas ---------- */
+  --shadow-search: 0 10px 24px -14px rgba(91, 44, 22, 0.35), 0 2px 6px rgba(91, 44, 22, 0.06);
+  --shadow-card: 0 12px 26px -20px rgba(84, 42, 20, 0.4), 0 2px 6px rgba(84, 42, 20, 0.05);
+  --shadow-pill-active: 0 8px 16px -8px rgba(180, 35, 24, 0.6);
+  --shadow-cta: 0 10px 18px -10px rgba(180, 35, 24, 0.65);
+
+  /* ---------- Escala de espaciado ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* ---------- Tipografía del sistema (sin fuentes externas) ---------- */
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+
+  /* ---------- Medidas ---------- */
+  --content-width: 680px;              /* Ancho máximo de la columna de carta */
+  --header-height: 64px;               /* Altura mínima de referencia de la cabecera */
+  /* 44 px de botón + 10 px de padding superior + 10 px inferior + 2 px de bordes.
+     La barra oculta su scrollbar, por lo que la altura real es exactamente esta. */
+  --category-nav-height: 66px;
+  --card-padding: 16px;                /* Padding interno de las tarjetas */
+  --card-gap: 12px;                    /* Separación entre tarjetas */
+
+  /* ---------- Movimiento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+}
+
+/* En escritorio (≥720 px) el glow se ancla a la columna de la insignia centrada.
+   El desplazamiento es (--content-width − --header-art-width-desktop) / 2 = (680 − 250) / 2 = 215 px;
+   si cambias esos dos tokens, ajusta también calc(50% + 215px). */
+@media (min-width: 720px) {
+  :root {
+    --header-glow: radial-gradient(
+      ellipse 300px 170px at calc(50% + 215px) 42%,
+      rgba(248, 174, 78, 0.98) 0%,
+      rgba(236, 148, 50, 0.85) 42%,
+      rgba(226, 138, 43, 0) 80%
+    );
+  }
+}

@@ -1,0 +1,825 @@
+/* ==========================================================================
+   Componentes — La Campito · rediseño cálido rojo → naranja
+   Mobile-first (desde 320 px) · personalizable desde tokens.css
+   ========================================================================== */
+
+/* ---------- Cabecera full-bleed: degradado rojo, garabatos e insignia del local ---------- */
+.site-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--header-height);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  background-color: var(--color-brand);
+  background-image: var(--header-glow), var(--header-gradient);
+  background-repeat: no-repeat;
+  color: var(--color-on-brand);
+}
+
+/* Patrón de garabatos de comida, sutil, sobre todo el degradado */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../assets/header-doodles.svg");
+  background-repeat: repeat;
+  background-size: 280px 140px;
+  background-position: 0 0;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Rejilla: título y eslogan a la izquierda, insignia a la derecha, dirección abajo */
+.site-header .container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--header-art-width-mobile);
+  grid-template-areas:
+    "name art"
+    "tagline art"
+    "meta meta";
+  column-gap: 10px;
+  row-gap: 0;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 18px;
+}
+
+.site-header__name {
+  grid-area: name;
+  align-self: end;
+  min-width: 0;
+  font-size: clamp(1.6rem, 8.4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--color-on-brand);
+  text-shadow: 0 1px 0 rgba(74, 14, 10, 0.3), 0 8px 18px rgba(60, 12, 8, 0.28);
+}
+
+.site-header__tagline {
+  grid-area: tagline;
+  align-self: start;
+  margin-top: 6px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--color-on-brand-soft);
+}
+
+/* Insignia circular del local (sustituye a la ilustración vectorial decorativa).
+   El webp ya trae el fondo transparente y la silueta recortada: no necesita
+   border-radius; solo sombra cálida y la misma flotación suave de antes. */
+.site-header__logo {
+  grid-area: art;
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(60, 15, 10, 0.34));
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  animation: header-float 6s ease-in-out infinite alternate;
+}
+
+@keyframes header-float {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+/* Dirección (y otros datos) en un chip translúcido que garantiza contraste AA */
+.site-header__meta {
+  grid-area: meta;
+  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 7px 13px;
+  background-color: var(--header-chip-bg);
+  border: 1px solid var(--header-chip-border);
+  border-radius: var(--radius-md);
+  color: var(--color-on-brand-chip);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.site-header__meta > * {
+  margin: 0;
+  font-style: normal;
+}
+
+.site-header__meta:empty {
+  display: none;
+}
+
+.site-header__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.site-header__meta-item::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-warm-soft);
+}
+
+/* ---------- Buscador: tarjeta blanca redondeada con lupa ---------- */
+.search-box {
+  position: relative;
+  margin: 18px 0 14px;
+  background-color: var(--color-surface-strong);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-search);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.search-box__icon {
+  position: absolute;
+  top: 50%;
+  left: 17px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  background-image: url("../assets/icon-search.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.search-box__input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 16px 0 48px;
+  background-color: transparent;
+  color: var(--color-text);
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 1px);
+  font-size: max(1rem, 16px); /* evita el zoom automático al enfocar en iOS */
+  line-height: 1.3;
+}
+
+.search-box__input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.search-box__input::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+.search-box__input:focus,
+.search-box__input:focus-visible {
+  outline: none;
+}
+
+/* El foco visible se dibuja sobre toda la tarjeta del buscador */
+.search-box:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.28), var(--shadow-search);
+}
+
+/* ---------- Categorías: barra sticky en crema con píldoras ---------- */
+.category-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 calc(var(--space-4) * -1);
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-bottom: 10px;
+  padding-left: calc(var(--space-4) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 10px 18px -16px rgba(70, 35, 15, 0.45);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* carril oculto: la altura real es solo botón + padding + bordes */
+  -ms-overflow-style: none;
+}
+
+.category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.category-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 17px;
+  background-color: var(--color-surface-strong);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(72, 38, 18, 0.07);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.category-btn[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent-strong);
+  color: var(--color-accent-contrast);
+  box-shadow: var(--shadow-pill-active), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.category-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.category-btn:focus-visible {
+  outline-color: var(--color-accent-strong);
+}
+
+@media (hover: hover) {
+  .category-btn:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+    color: var(--color-accent);
+  }
+
+  .category-btn[aria-pressed="true"]:hover {
+    background-color: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+    color: var(--color-accent-contrast);
+  }
+}
+
+/* ---------- Listado de platillos: una sola columna, tarjetas blancas ---------- */
+.menu-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 14px 0 4px;
+  list-style: none;
+  scroll-margin-top: calc(var(--category-nav-height) + env(safe-area-inset-top, 0px));
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: var(--card-padding);
+  background-color: var(--color-surface-strong);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: calc(var(--category-nav-height) + env(safe-area-inset-top, 0px));
+}
+
+.dish-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.dish-card__title {
+  flex: 1 1 11rem;
+  min-width: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--color-text);
+}
+
+.dish-card__price {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dish-card__desc {
+  font-size: 0.97rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.dish-card__meta,
+.dish-card__allergens {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.dish-card__meta {
+  margin-top: 2px;
+}
+
+.dish-card__allergens {
+  font-weight: 600;
+}
+
+/* «Destacado» es una marca tipográfica en acento dentro de la línea de metadatos, no una insignia. */
+.dish-card__featured {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Fotografía opcional del plato: sangra hasta el borde superior de la tarjeta */
+.dish-card__image {
+  display: block;
+  width: calc(100% + var(--card-padding) * 2);
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  margin: calc(var(--card-padding) * -1) calc(var(--card-padding) * -1) 2px;
+  object-fit: cover;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  border-radius: calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px) 0 0;
+}
+
+/* ---------- Insignia «Agotado» y estado de platillo agotado ---------- */
+.badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 11px;
+  background-color: #f3e4d2;
+  color: var(--color-muted);
+  border: 1px solid #e2cdb3;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge:empty {
+  display: none;
+}
+
+/* Agotado: superficie arena y texto atenuado legible, sin opacidad global */
+.dish-card--unavailable {
+  background-color: var(--color-surface-muted);
+  border-color: #e3d0b8;
+  box-shadow: none;
+}
+
+.dish-card--unavailable .dish-card__title,
+.dish-card--unavailable .dish-card__price,
+.dish-card--unavailable .dish-card__featured {
+  color: var(--color-muted);
+}
+
+.dish-card--unavailable .dish-card__desc,
+.dish-card--unavailable .dish-card__meta,
+.dish-card--unavailable .dish-card__allergens {
+  color: #5f4a3b;
+}
+
+.dish-card--unavailable .dish-card__image {
+  border-bottom-color: #e3d0b8;
+}
+
+.dish-card--unavailable .badge {
+  background-color: #3a251b;
+  border-color: #3a251b;
+  color: #fff3e2;
+}
+
+/* ---------- Nota informativa de categoría: tarjeta cálida destacada ---------- */
+.category-note {
+  position: relative;
+  margin: 0;
+  padding: 14px 16px 14px 50px;
+  background-color: #ffe9cc;
+  background-image: var(--note-gradient);
+  color: var(--note-text);
+  border: 1px solid var(--note-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 20px -16px rgba(150, 84, 28, 0.5);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.category-note::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  width: 24px;
+  height: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23e28a2b'/%3E%3Cpath d='M12 10.5v6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='7.2' r='1.4' fill='%23fff'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+/* ---------- Paginación: tarjeta blanca con contador y dos píldoras ---------- */
+.menu-pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 16px;
+  background-color: var(--color-surface-strong);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+/* El atributo hidden debe ganar a cualquier display definido en la hoja */
+.menu-pagination[hidden] {
+  display: none;
+}
+
+.menu-pagination__count {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.menu-pagination__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 136px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.pagination-btn--primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent-strong);
+  color: var(--color-accent-contrast);
+  box-shadow: var(--shadow-cta), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.pagination-btn--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.pagination-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@media (hover: hover) {
+  .pagination-btn--primary:hover {
+    background-color: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+  }
+
+  .pagination-btn--secondary:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+/* ---------- Estados de la carta ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 28px 20px 26px;
+  background-color: var(--color-surface-strong);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.empty-state::before {
+  content: "";
+  width: 64px;
+  height: 64px;
+  margin-bottom: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='33' r='27' fill='%23fdecd6'/%3E%3Ccircle cx='32' cy='33' r='18' fill='%23fffdf8' stroke='%23e5bd8d' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='33' r='9' fill='none' stroke='%23f1d2ad' stroke-width='2.5'/%3E%3Cpath d='M49 13c.9 4.4 2.7 6.2 7.1 7.1-4.4.9-6.2 2.7-7.1 7.1-.9-4.4-2.7-6.2-7.1-7.1 4.4-.9 6.2-2.7 7.1-7.1Z' fill='%23f0a23f'/%3E%3Cpath d='M14 47c.6 2.8 1.7 3.9 4.5 4.5-2.8.6-3.9 1.7-4.5 4.5-.6-2.8-1.7-3.9-4.5-4.5 2.8-.6 3.9-1.7 4.5-4.5Z' fill='%23e28a2b'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.empty-state > span {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.empty-state__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 0 24px;
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border: 1px solid var(--color-accent-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-cta), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.empty-state__action:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@media (hover: hover) {
+  .empty-state__action:hover {
+    background-color: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+  }
+}
+
+.menu-warning {
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background-color: #fff3d6;
+  color: #4a2a18;
+  border: 1px solid #ecc987;
+  border-left: 5px solid var(--color-warm);
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ---------- Pie: cierre oscuro cálido con borde superior degradado ---------- */
+.site-footer {
+  margin-top: auto;
+  padding-top: 30px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  background-color: var(--color-footer-bg);
+  background-image: var(--footer-gradient);
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: 100% 5px;
+  color: var(--color-footer-text);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* Separación entre la carta y el pie (el pie se apoya abajo si sobra altura) */
+#app > .container {
+  padding-bottom: 32px;
+}
+
+.site-footer .container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.site-footer p,
+.site-footer address {
+  margin: 0;
+  font-style: normal;
+}
+
+.allergen-legend {
+  color: var(--color-footer-muted);
+}
+
+.allergen-legend h2,
+.allergen-legend h3,
+.allergen-legend__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-footer-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.allergen-legend__title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 22px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-warm);
+}
+
+.allergen-legend__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.allergen-legend__item {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  max-width: 100%;
+  padding: 5px 12px;
+  background-color: rgba(255, 241, 220, 0.07);
+  border: 1px solid rgba(255, 241, 220, 0.16);
+  border-radius: var(--radius-pill);
+  color: var(--color-footer-text);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.allergen-legend__note {
+  margin-top: 10px;
+  color: var(--color-footer-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.site-footer__note {
+  padding-top: 14px;
+  border-top: 1px solid var(--color-footer-border);
+  color: var(--color-footer-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+/* ---------- Mejora progresiva desde 361 px ---------- */
+@media (min-width: 361px) {
+  .site-header__tagline {
+    font-size: 1.02rem;
+  }
+
+  .site-header__meta {
+    padding: 7px 14px;
+    font-size: 0.84rem;
+  }
+
+  .category-btn {
+    padding: 0 19px;
+    font-size: 0.95rem;
+  }
+
+  .dish-card__desc {
+    font-size: 0.98rem;
+  }
+}
+
+/* ---------- Escritorio y tablet (≥720 px): héroe en dos columnas, carta en una ---------- */
+@media (min-width: 720px) {
+  .site-header::before {
+    background-size: 340px 170px;
+    opacity: 0.18;
+  }
+
+  .site-header .container {
+    grid-template-columns: minmax(0, 1fr) var(--header-art-width-desktop);
+    column-gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
+
+  .site-header__name {
+    font-size: clamp(2.6rem, 5.6vw, 3.25rem);
+  }
+
+  .site-header__tagline {
+    margin-top: 8px;
+    font-size: 1.12rem;
+  }
+
+  .site-header__meta {
+    margin-top: 18px;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+  }
+
+  .search-box {
+    margin: 20px 0 16px;
+  }
+
+  .category-btn {
+    padding: 0 20px;
+  }
+
+  .category-note {
+    padding: 16px 18px 16px 54px;
+    font-size: 1rem;
+  }
+
+  .dish-card {
+    gap: 9px;
+  }
+
+  .dish-card__title {
+    font-size: 1.25rem;
+  }
+
+  .dish-card__desc {
+    font-size: 1rem;
+  }
+
+  .menu-pagination {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 16px 20px;
+    text-align: left;
+  }
+
+  .menu-pagination__actions {
+    width: auto;
+    flex: 0 1 auto;
+    justify-content: flex-end;
+  }
+
+  .pagination-btn {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 0 22px;
+  }
+}

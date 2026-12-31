@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hoja imprimible con el código QR del menú digital">
+    <title>QR del menú digital</title>
+    <style>
+      :root {
+        --ink: #2b211c;
+        --muted: #6b5b52;
+        --paper: #ffffff;
+        --bg: #f5efe8;
+        --line: #d9c9bd;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+      }
+
+      .page {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .controls button {
+        font: inherit;
+        font-weight: 600;
+        padding: 6px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .controls button:hover {
+        border-color: var(--ink);
+      }
+
+      .controls button:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .controls button[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+      }
+
+      .sheet {
+        width: 100%;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 32px 24px;
+        text-align: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+
+      .instruction {
+        margin: 0 0 24px;
+        font-size: 1.05rem;
+        color: var(--muted);
+      }
+
+      .qr-frame {
+        width: 260px;
+        max-width: 100%;
+        min-height: 260px;
+        margin: 0 auto 24px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        background: var(--paper);
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .qr-frame img {
+        display: block;
+        width: 260px;
+        height: 260px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      .qr-frame img[hidden] {
+        display: none;
+      }
+
+      .qr-placeholder {
+        width: 260px;
+        max-width: 100%;
+        min-height: 236px;
+        display: grid;
+        align-content: center;
+        gap: 8px;
+        padding: 16px;
+        border: 2px dashed var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .qr-placeholder strong {
+        color: var(--ink);
+        font-size: 1rem;
+      }
+
+      .qr-placeholder p {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .qr-placeholder[hidden] {
+        display: none;
+      }
+
+      .url-hint {
+        margin: 0 0 4px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .menu-url {
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .print-hint {
+        margin: 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 10mm;
+        }
+
+        body {
+          min-height: auto;
+          display: block;
+          padding: 0;
+          background: var(--paper);
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .page {
+          display: block;
+          width: auto;
+        }
+
+        .sheet {
+          width: auto;
+          max-width: none;
+          margin: 0;
+          gap: 0;
+          align-items: center;
+        }
+
+        .card {
+          flex: none;
+          margin: 0;
+          border: 1px solid var(--line);
+          box-shadow: none;
+          break-inside: avoid;
+          page-break-inside: avoid;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .qr-frame {
+          border: 1px solid var(--line);
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .menu-url {
+          color: var(--ink);
+          text-decoration: underline;
+        }
+
+        /* 3 códigos por hoja A4 */
+        .sheet[data-per-page="3"] {
+          gap: 7mm;
+        }
+
+        .sheet[data-per-page="3"] .card {
+          width: 112mm;
+          padding: 5mm 6mm;
+          border-radius: 4mm;
+        }
+
+        .sheet[data-per-page="3"] h1 {
+          font-size: 15pt;
+          margin: 0 0 1mm;
+        }
+
+        .sheet[data-per-page="3"] .instruction {
+          font-size: 9pt;
+          margin: 0 0 3.5mm;
+        }
+
+        .sheet[data-per-page="3"] .qr-frame {
+          width: 44.5mm;
+          min-height: 0;
+          margin: 0 auto 3.5mm;
+          padding: 2mm;
+          border-radius: 2.5mm;
+        }
+
+        .sheet[data-per-page="3"] .qr-frame img {
+          width: 40mm;
+          height: 40mm;
+        }
+
+        .sheet[data-per-page="3"] .qr-placeholder {
+          width: 40mm;
+          min-height: 36mm;
+          padding: 3mm;
+          font-size: 7.5pt;
+        }
+
+        .sheet[data-per-page="3"] .qr-placeholder strong {
+          font-size: 8pt;
+        }
+
+        .sheet[data-per-page="3"] .url-hint {
+          font-size: 8pt;
+          margin: 0 0 0.5mm;
+        }
+
+        .sheet[data-per-page="3"] .menu-url {
+          font-size: 9pt;
+          text-underline-offset: 1pt;
+        }
+
+        /* 2 códigos por hoja A4 (tarjetas más grandes) */
+        .sheet[data-per-page="2"] {
+          gap: 12mm;
+        }
+
+        .sheet[data-per-page="2"] .card {
+          width: 128mm;
+          padding: 7mm 8mm;
+          border-radius: 4mm;
+        }
+
+        .sheet[data-per-page="2"] h1 {
+          font-size: 21pt;
+          margin: 0 0 1.5mm;
+        }
+
+        .sheet[data-per-page="2"] .instruction {
+          font-size: 11pt;
+          margin: 0 0 5mm;
+        }
+
+        .sheet[data-per-page="2"] .qr-frame {
+          width: 69mm;
+          min-height: 0;
+          margin: 0 auto 5mm;
+          padding: 3mm;
+          border-radius: 3mm;
+        }
+
+        .sheet[data-per-page="2"] .qr-frame img {
+          width: 62.5mm;
+          height: 62.5mm;
+        }
+
+        .sheet[data-per-page="2"] .qr-placeholder {
+          width: 62.5mm;
+          min-height: 56mm;
+          padding: 4mm;
+          font-size: 9pt;
+        }
+
+        .sheet[data-per-page="2"] .qr-placeholder strong {
+          font-size: 10pt;
+        }
+
+        .sheet[data-per-page="2"] .url-hint {
+          font-size: 9.5pt;
+          margin: 0 0 1mm;
+        }
+
+        .sheet[data-per-page="2"] .menu-url {
+          font-size: 11pt;
+          text-underline-offset: 1.5pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="controls no-print" role="group" aria-label="Códigos por hoja">
+        <span>Códigos por hoja:</span>
+        <button type="button" data-per-page="2" aria-pressed="false">2</button>
+        <button type="button" data-per-page="3" aria-pressed="true">3</button>
+      </div>
+
+      <main class="sheet" id="sheet" data-per-page="3">
+        <div class="card">
+        <h1>Menú digital</h1>
+        <p class="instruction">Escanea el código QR para ver el menú</p>
+
+        <div class="qr-frame">
+          <img id="qr-image" src="./menu-qr.svg" alt="Código QR para abrir el menú" width="260" height="260">
+          <div id="qr-placeholder" class="qr-placeholder" hidden role="status">
+            <strong>Código QR pendiente</strong>
+            <p>Genera qr/menu-qr.svg siguiendo qr/README.md</p>
+          </div>
+        </div>
+
+        <p class="url-hint">O escribe esta dirección en tu navegador:</p>
+        <a id="menu-url-link" class="menu-url" href="https://la-campito.pages.dev"></a>
+
+        </div>
+      </main>
+
+      <p class="print-hint no-print">Elige cuántos códigos quieres por hoja y pulsa Ctrl+P (o Imprimir).</p>
+    </div>
+
+    <script>
+      // ========================================================================
+      // REEMPLAZA ESTA URL por la URL definitiva de tu proyecto en Cloudflare Pages
+      // (por ejemplo: 'https://mi-restaurante-menu.pages.dev').
+      // Debe ser la MISMA URL que usaste para generar qr/menu-qr.svg.
+      // ========================================================================
+      const MENU_URL = 'https://la-campito.pages.dev';
+
+      const urlLink = document.getElementById('menu-url-link');
+      urlLink.textContent = MENU_URL;
+      urlLink.href = MENU_URL;
+
+      // Si todavía no existe qr/menu-qr.svg, muestra un aviso en lugar de una imagen rota.
+      const qrImage = document.getElementById('qr-image');
+      const qrPlaceholder = document.getElementById('qr-placeholder');
+
+      function showQrPlaceholder() {
+        qrImage.hidden = true;
+        qrPlaceholder.hidden = false;
+      }
+
+      qrImage.addEventListener('error', showQrPlaceholder);
+      if (qrImage.complete && qrImage.naturalWidth === 0) {
+        showQrPlaceholder();
+      }
+
+      // Copias por hoja: duplica la tarjeta tantas veces como se elija (2 o 3).
+      const sheet = document.getElementById('sheet');
+      const controls = document.querySelector('.controls');
+      const baseCard = sheet.querySelector('.card');
+
+      function setCardsPerPage(perPage) {
+        sheet.dataset.perPage = String(perPage);
+
+        sheet.querySelectorAll('.card').forEach((card, index) => {
+          if (index > 0) card.remove();
+        });
+
+        for (let i = 1; i < perPage; i++) {
+          const clone = baseCard.cloneNode(true);
+          clone.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+          sheet.appendChild(clone);
+        }
+
+        controls.querySelectorAll('button[data-per-page]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.perPage === String(perPage)));
+        });
+      }
+
+      controls.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-per-page]');
+        if (button) setCardsPerPage(Number(button.dataset.perPage));
+      });
+
+      setCardsPerPage(3);
+    </script>
+  </body>
+</html>
